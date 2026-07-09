@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Gallery — 20 Designs by Nour Aldeen Tofi</title>
+  <meta name="description" content="Twenty distinct portfolio designs, each built around a different persona and visual world. Designed & built by Nour Aldeen Tofi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Archivo+Black&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#090c13; --surface:#0f1420; --card:#141b29; --border:#22304a;
+      --accent:#5b8af5; --accent2:#a78bfa; --accent3:#34d399;
+      --text:#e6edf6; --muted:#7d8ba3;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      background:radial-gradient(ellipse at top,#141b2e 0%,var(--bg) 60%);
+      color:var(--text); min-height:100vh; overflow-x:hidden;
+    }
+    header{padding:5rem 6% 2.5rem;text-align:center;max-width:900px;margin:0 auto}
+    .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);
+      letter-spacing:3px;text-transform:uppercase;margin-bottom:1.1rem}
+    h1{font-size:clamp(2.3rem,5.5vw,4.2rem);font-weight:900;letter-spacing:-2px;line-height:1.03;margin-bottom:1.2rem}
+    h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lead{max-width:640px;margin:0 auto;color:var(--muted);line-height:1.75;font-size:1.02rem}
+    .count{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.6rem;
+      font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);
+      border:1px solid var(--border);padding:.4rem .9rem;border-radius:100px}
+    .count b{color:var(--text)}
+    .grid{max-width:1340px;margin:0 auto;padding:2.5rem 5% 6rem;display:grid;gap:1.6rem;
+      grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+    .card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);
+      border:1px solid var(--border);text-decoration:none;color:inherit;display:flex;flex-direction:column;
+      transition:transform .3s,border-color .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-6px);border-color:var(--accent);
+      box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 30px color-mix(in srgb,var(--accent) 22%,transparent)}
+    .thumb{position:relative;aspect-ratio:16/10;background:var(--tbg);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+      padding:1.2rem;text-align:center;border-bottom:1px solid var(--border);overflow:hidden}
+    .thumb::before{content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+    .brand{position:relative;font-family:var(--tfont);color:var(--brandc);
+      font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:.3px;line-height:1.1}
+    .brand.grad{background:var(--brandgrad);-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent}
+    .kicker{position:relative;font-family:'JetBrains Mono',monospace;font-size:.62rem;
+      letter-spacing:1.5px;text-transform:uppercase;color:var(--tfg);opacity:.72}
+    .body{padding:1.4rem 1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+    .tag{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:.64rem;
+      letter-spacing:1px;text-transform:uppercase;padding:.28rem .7rem;border-radius:100px;margin-bottom:.9rem;
+      background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);
+      border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+    .title{font-size:1.02rem;font-weight:700;line-height:1.3;margin-bottom:.5rem}
+    .title .role{color:var(--muted);font-weight:500}
+    .desc{color:var(--muted);font-size:.85rem;line-height:1.6;flex:1}
+    .cta{margin-top:1.15rem;display:flex;align-items:center;gap:.4rem;font-size:.82rem;
+      font-weight:600;color:var(--accent);transition:gap .2s}
+    .card:hover .cta{gap:.75rem}
+    footer{padding:3rem 6% 3.5rem;text-align:center;border-top:1px solid var(--border);
+      color:var(--muted);font-size:.82rem}
+    footer .made span{background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);display:inline-block;
+      box-shadow:0 0 10px var(--accent3);margin-right:.5rem;vertical-align:middle}
+    .stack{margin-top:.6rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;opacity:.7}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">// portfolio gallery</div>
+  <h1>Twenty personas.<br /><span class="grad">One designer.</span></h1>
+  <p class="lead">
+    Twenty complete portfolio designs — each built around a different fictional person,
+    field, and visual world, from Swiss print to a fully-3D galaxy. Every one designed
+    &amp; built from scratch with HTML, CSS, Canvas, Spline, and Three.js.
+  </p>
+  <div class="count"><span class="dot"></span><b>20</b>&nbsp;designs · <b>1</b>&nbsp;maker</div>
+</header>
+
+<main class="grid">
+  <a class="card" href="nebula.html" style="--accent:#5b8af5;--tbg:linear-gradient(135deg,#0d1528,#141d2f);--tfg:#e2e8f0;--brandc:#e2e8f0;--tfont:'Inter',sans-serif;--brandgrad:linear-gradient(135deg,#5b8af5,#a78bfa,#34d399)">
+    <div class="thumb">
+      <div class="brand grad">Adrian Cole</div>
+      <div class="kicker">// full-stack · saas</div>
+    </div>
+    <div class="body">
+      <span class="tag">Modern · SaaS</span>
+      <div class="title">Adrian Cole — <span class="role">Full-Stack Developer & Creative Technologist</span></div>
+      <div class="desc">A glowing particle field on cool blue — the classic dark, hire-me developer portfolio.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="nour.html" style="--accent:#e0b400;--tbg:#ffd60a;--tfg:#0a0a0a;--brandc:#0a0a0a;--tfont:'Space Grotesk',sans-serif">
+    <div class="thumb">
+      <div class="brand">REMY.DEV</div>
+      <div class="kicker">FRONTEND ✕ BERLIN</div>
+    </div>
+    <div class="body">
+      <span class="tag">Neo-Brutalist</span>
+      <div class="title">Remy Fox — <span class="role">Frontend Developer</span></div>
+      <div class="desc">Loud yellow, ink black, and hard shadows — a confident brutalist take with mono accents.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="nourOS.html" style="--accent:#4aa3ff;--tbg:linear-gradient(160deg,#1f3b63,#0d1b2e);--tfg:#eaf2ff;--brandc:#eaf2ff;--tfont:'Inter',sans-serif">
+    <div class="thumb">
+      <div class="brand">TheoOS</div>
+      <div class="kicker">v14.2 · desktop</div>
+    </div>
+    <div class="body">
+      <span class="tag">Desktop OS</span>
+      <div class="title">Theo Park — <span class="role">Systems Software Engineer</span></div>
+      <div class="desc">A working desktop operating system — windows, a dock, a live terminal, and a boot screen.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="zara.html" style="--accent:#00ff88;--tbg:#05080c;--tfg:#00ff88;--brandc:#00ff88;--tfont:'JetBrains Mono',monospace">
+    <div class="thumb">
+      <div class="brand">KAI SATO</div>
+      <div class="kicker">&gt; ./kaidev --boot</div>
+    </div>
+    <div class="body">
+      <span class="tag">Cyberpunk · Terminal</span>
+      <div class="title">Kai Sato — <span class="role">Game Developer & Creative Coder</span></div>
+      <div class="desc">Neon green on black with scanlines and a CRT flicker — retro-future terminal aesthetics.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="aurora.html" style="--accent:#6a5cff;--tbg:linear-gradient(135deg,#fbeef5,#eae3ff 55%,#dff0ff);--tfg:#12111a;--brandc:#12111a;--tfont:'Fraunces',serif;--brandgrad:linear-gradient(90deg,#6a5cff,#ff7bac)">
+    <div class="thumb">
+      <div class="brand grad">Mia Larsen</div>
+      <div class="kicker">product · design · code</div>
+    </div>
+    <div class="body">
+      <span class="tag">Aurora · Liquid Glass</span>
+      <div class="title">Mia Larsen — <span class="role">Product Designer & Interaction Engineer</span></div>
+      <div class="desc">Bright pastel aurora, frosted glass cards and italic serif — an airy, Apple-style light mode.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="swiss.html" style="--accent:#e63016;--tbg:#efece4;--tfg:#0b0b0b;--brandc:#0b0b0b;--tfont:'Archivo Black',sans-serif">
+    <div class="thumb">
+      <div class="brand">ANTON / STUDIO</div>
+      <div class="kicker">ZÜRICH · COMP. Nº14</div>
+    </div>
+    <div class="body">
+      <span class="tag">Swiss · Bauhaus</span>
+      <div class="title">Anton Keller — <span class="role">Art Director & Graphic Designer</span></div>
+      <div class="desc">A bold typographic grid in red, black and cream — Archivo Black meets italic Fraunces.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="marcus.html" style="--accent:#e8500a;--tbg:#f0e9dc;--tfg:#14100c;--brandc:#e8500a;--tfont:'Playfair Display',serif">
+    <div class="thumb">
+      <div class="brand">Sofia Marchetti</div>
+      <div class="kicker">BRAND · MOTION · BARCELONA</div>
+    </div>
+    <div class="body">
+      <span class="tag">Editorial · Brand</span>
+      <div class="title">Sofia Marchetti — <span class="role">Brand Designer & Motion Artist</span></div>
+      <div class="desc">Warm cream, rust and gold — an editorial magazine layout with a typographic collage.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="galaxy.html" style="--accent:#a490c2;--tbg:radial-gradient(circle at 40% 45%,#2b1e3e,#0d081a);--tfg:#e6e6fa;--brandc:#e6e6fa;--tfont:'Space Grotesk',sans-serif">
+    <div class="thumb">
+      <div class="brand">Selene ✦</div>
+      <div class="kicker">CREATIVE · DIRECTOR</div>
+    </div>
+    <div class="body">
+      <span class="tag">Midnight Galaxy</span>
+      <div class="title">Selene Vasquez — <span class="role">Creative Director & Cosmic Technologist</span></div>
+      <div class="desc">A deep purple cosmos with a live starfield, orbiting planets and a lavender glow.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="spline.html" style="--accent:#7f5bff;--tbg:radial-gradient(circle at 35% 40%,#1a1638,#03030a);--tfg:#c9c8ff;--brandc:#c9c8ff;--tfont:'Space Grotesk',sans-serif;--brandgrad:linear-gradient(90deg,#00e0ff,#7f5bff,#ff4fa3)">
+    <div class="thumb">
+      <div class="brand grad">LUCA ⬤ 3D</div>
+      <div class="kicker">interactive · webgl · spline</div>
+    </div>
+    <div class="body">
+      <span class="tag">Spline · Live 3D</span>
+      <div class="title">Luca Moretti — <span class="role">3D Designer & WebGL Artist</span></div>
+      <div class="desc">A real Spline scene in the page — drag the hero, orbit 3D cards, glass UI over WebGL.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="crystal.html" style="--accent:#8ab4ff;--tbg:radial-gradient(circle at 50% 40%,#141426,#06060c);--tfg:#dfe6ff;--brandc:#dfe6ff;--tfont:'Space Grotesk',sans-serif;--brandgrad:linear-gradient(90deg,#8ab4ff,#c98bff,#ff8bd0)">
+    <div class="thumb">
+      <div class="brand grad">IRIS · PRISM</div>
+      <div class="kicker">refraction · shaders · 3d</div>
+    </div>
+    <div class="body">
+      <span class="tag">Glass · Prism</span>
+      <div class="title">Iris Bloom — <span class="role">3D Artist & Interaction Designer</span></div>
+      <div class="desc">Orbit a cut-glass prism and click a facet to open — refraction, shaders and dispersion.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="worlds.html" style="--accent:#6af0ff;--tbg:radial-gradient(circle at 60% 40%,#1a1040,#020208);--tfg:#d7d2ff;--brandc:#d7d2ff;--tfont:'Space Grotesk',sans-serif;--brandgrad:linear-gradient(90deg,#6af0ff,#b56bff,#ff5fa7)">
+    <div class="thumb">
+      <div class="brand grad">ORION / WORLDS</div>
+      <div class="kicker">three.js · scroll-flight</div>
+    </div>
+    <div class="body">
+      <span class="tag">Three.js · Fully 3D</span>
+      <div class="title">Orion Reed — <span class="role">Immersive Experience Developer</span></div>
+      <div class="desc">The whole site is 3D — scroll flies the camera through six stations across space.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="arcade.html" style="--accent:#ff2e93;--tbg:linear-gradient(180deg,#0b0826,#1a1040);--tfg:#ffd60a;--brandc:#f4e9d1;--tfont:'Press Start 2P',monospace">
+    <div class="thumb">
+      <div class="brand">REX QUEST</div>
+      <div class="kicker">▸ PRESS START</div>
+    </div>
+    <div class="body">
+      <span class="tag">Pixel · Arcade RPG</span>
+      <div class="title">Rex Diaz — <span class="role">Game Designer & Pixel Artist</span></div>
+      <div class="desc">A 16-bit RPG portfolio — HP bars, a quest log, inventory and a save-game contact form.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="holocards.html" style="--accent:#ffd380;--tbg:linear-gradient(135deg,#14121c,#241a33);--tfg:#ffd380;--brandc:#ffd380;--tfont:'Space Grotesk',sans-serif;--brandgrad:linear-gradient(90deg,#ffd380,#8affd8,#c98bff)">
+    <div class="thumb">
+      <div class="brand grad">LEO · TCG</div>
+      <div class="kicker">series leo · set 01</div>
+    </div>
+    <div class="body">
+      <span class="tag">Holographic TCG</span>
+      <div class="title">Leo Tanaka — <span class="role">Character Artist & Illustrator</span></div>
+      <div class="desc">A holographic trading-card binder — foil cards, rarities and a collector's set.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="vinyl.html" style="--accent:#e8863a;--tbg:linear-gradient(135deg,#1a1210,#2a1a14);--tfg:#f0d8b0;--brandc:#f0d8b0;--tfont:'Space Grotesk',sans-serif">
+    <div class="thumb">
+      <div class="brand">Ruby James</div>
+      <div class="kicker">◉ SIDE A · 33⅓ RPM</div>
+    </div>
+    <div class="body">
+      <span class="tag">Vinyl · Side A</span>
+      <div class="title">Ruby James — <span class="role">Music Producer & Sound Designer</span></div>
+      <div class="desc">A record sleeve and spinning label — tracklist, liner notes and a warm analog palette.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="newspaper.html" style="--accent:#b8863b;--tbg:#f4f1ea;--tfg:#14110c;--brandc:#14110c;--tfont:'Playfair Display',serif">
+    <div class="thumb">
+      <div class="brand">The Daily Finch</div>
+      <div class="kicker">EST. 2019 · No. 001</div>
+    </div>
+    <div class="body">
+      <span class="tag">Vintage Broadsheet</span>
+      <div class="title">Walter Finch — <span class="role">Journalist & Editor-in-Chief</span></div>
+      <div class="desc">A printed broadsheet — masthead, columns and headlines. Read all about the work.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="wesanderson.html" style="--accent:#c05a6a;--tbg:linear-gradient(180deg,#f3e3d3,#eccdb8);--tfg:#6d2f3d;--brandc:#6d2f3d;--tfont:'Playfair Display',serif">
+    <div class="thumb">
+      <div class="brand">The Beaumont Hotel</div>
+      <div class="kicker">A PORTFOLIO IN SIX CHAPTERS</div>
+    </div>
+    <div class="body">
+      <span class="tag">Symmetrical Pastel</span>
+      <div class="title">Gustave Beaumont — <span class="role">Set Designer & Visual Storyteller</span></div>
+      <div class="desc">A Wes-Anderson hotel in six chapters — symmetrical, pastel and impeccably framed.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="fieldguide.html" style="--accent:#4a6741;--tbg:#f3ecd9;--tfg:#2e2a20;--brandc:#4a6741;--tfont:'Fraunces',serif">
+    <div class="thumb">
+      <div class="brand">R. Ellis</div>
+      <div class="kicker">A FIELD GUIDE · VOL. I</div>
+    </div>
+    <div class="body">
+      <span class="tag">Field Guide</span>
+      <div class="title">Rowan Ellis — <span class="role">Naturalist & Scientific Illustrator</span></div>
+      <div class="desc">A Victorian naturalist's field guide — engraved plates, Latin names and pressed-ink type.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="boarding.html" style="--accent:#ff6b35;--tbg:linear-gradient(120deg,#0a2540,#123a5e);--tfg:#eaf3fb;--brandc:#eaf3fb;--tfont:'Space Grotesk',sans-serif">
+    <div class="thumb">
+      <div class="brand">TERMINAL B</div>
+      <div class="kicker">✈ HART AVIATION · AH 001</div>
+    </div>
+    <div class="body">
+      <span class="tag">Boarding Pass</span>
+      <div class="title">Amelia Hart — <span class="role">Travel Photographer & Experience Designer</span></div>
+      <div class="desc">A portfolio as an airport boarding pass — gates, flights and a daily departure schedule.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="dossier.html" style="--accent:#c0392b;--tbg:linear-gradient(160deg,#17140f,#0c0a07);--tfg:#e8e2d0;--brandc:#e8e2d0;--tfont:'JetBrains Mono',monospace">
+    <div class="thumb">
+      <div class="brand">CASE FILE 001</div>
+      <div class="kicker">SUBJECT: V. KANE · CLASSIFIED</div>
+    </div>
+    <div class="body">
+      <span class="tag">Classified Dossier</span>
+      <div class="title">Victor Kane — <span class="role">Security Researcher & OSINT Analyst</span></div>
+      <div class="desc">A redacted case file — stamps, exhibits and a confidential subject profile.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+  <a class="card" href="mission.html" style="--accent:#5ad2b0;--tbg:linear-gradient(160deg,#070b10,#0d1620);--tfg:#cfe8e0;--brandc:#5ad2b0;--tfont:'JetBrains Mono',monospace">
+    <div class="thumb">
+      <div class="brand">SR-01</div>
+      <div class="kicker">● MISSION CONTROL · ACTIVE</div>
+    </div>
+    <div class="body">
+      <span class="tag">Mission Control</span>
+      <div class="title">Sara Reyes — <span class="role">Aerospace Systems Engineer</span></div>
+      <div class="desc">A NASA-style mission console — telemetry, a mission log and an uplink contact panel.</div>
+      <div class="cta">Open design →</div>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <p><span class="dot"></span>All systems operational</p>
+  <p class="made" style="margin-top:.6rem">Designed &amp; built by <span>Nour Aldeen Tofi</span> · © 2026</p>
+  <p class="stack">20 designs · HTML · CSS · Canvas · WebGL · Three.js</p>
+</footer>
+
+</body>
+</html>
